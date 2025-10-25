@@ -34,7 +34,6 @@ uniform sampler2D uMainSampler;
 varying vec2 outTexCoord;
 
 uniform vec2  uResolution;
-uniform vec2  uCameraScroll;
 uniform float uCameraZoom;
 uniform vec2  uWorldSize;
 uniform vec4  uCutRect;
@@ -80,7 +79,6 @@ void main() {
   
   // convert to world space: top-left world coord + pixels/zoom
   vec2 world = uCameraTopLeft + (fragPx / uCameraZoom);
-
 
   bool inImage = world.x >= 0.0 && world.y >= 0.0 &&
                  world.x <= uWorldSize.x && world.y <= uWorldSize.y;
@@ -138,8 +136,6 @@ void main() {
 
           this._camW = 640.0;
           this._camH = 480.0;
-          this._scrollX = 0.0;
-          this._scrollY = 0.0;
           this._zoom = 1.0;
           this._time = 0.0;
 
@@ -150,8 +146,6 @@ void main() {
         updateFromCamera(cam) {
           this._camW = cam.width;
           this._camH = cam.height;
-          this._scrollX = cam.scrollX;
-          this._scrollY = cam.scrollY;
           this._zoom = cam.zoom;
           this._camLeft = cam.worldView.x;
           this._camTop = cam.worldView.y;
@@ -174,7 +168,6 @@ void main() {
         }
         onPreRender() {
           this.set2f("uResolution", this._camW, this._camH);
-          this.set2f("uCameraScroll", this._scrollX, this._scrollY);
           this.set1f("uCameraZoom", this._zoom);
           this.set2f("uWorldSize", this._worldW, this._worldH);
           this.set1f("uTime", this._time);
@@ -200,9 +193,7 @@ void main() {
         width: 640,
         height: 480,
         backgroundColor: "#000000",
-        pixelArt: true,
         scene: { preload, create, update },
-        physics: { default: "arcade" },
       };
 
       const game = new Phaser.Game(config);

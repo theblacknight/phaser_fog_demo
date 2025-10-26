@@ -80,9 +80,6 @@ void main() {
   // convert to world space: top-left world coord + pixels/zoom
   vec2 world = uCameraTopLeft + (fragPx / uCameraZoom);
 
-  bool inImage = world.x >= 0.0 && world.y >= 0.0 &&
-                 world.x <= uWorldSize.x && world.y <= uWorldSize.y;
-
   // ---- Edge-distance mask (fog hugs world edges) ----
   float dLeft   = world.x;
   float dRight  = uWorldSize.x - world.x;
@@ -112,7 +109,7 @@ void main() {
   fogTex = smoothstep(0.3, 0.9, fogTex);
 
   // ---- Combine ----
-  float fogAmount = 0.7 * edgeMask * cutMask * (inImage ? 1.0 : 0.0);
+  float fogAmount = 0.7 * edgeMask * cutMask;
 
   // Modulate by animated texture (0.8..1.2 multiplier)
   fogAmount *= mix(0.8, 1.2, fogTex);
